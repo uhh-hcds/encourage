@@ -31,6 +31,11 @@ from encourage.metrics.registry import (
     get_metric_from_registry,
     register_metric,
 )
+from encourage.metrics.source_hierarchy import (
+    HierarchyRespect,
+    SourceDistribution,
+    WeightedRecall,
+)
 
 __all__ = [
     "Accuracy",
@@ -48,6 +53,7 @@ __all__ = [
     "GeneratedAnswerLength",
     "get_metric_from_registry",
     "GLEU",
+    "HierarchyRespect",
     "HitRateAtK",
     "MeanReciprocalRank",
     "METRIC_REGISTRY",
@@ -63,5 +69,7 @@ __all__ = [
     "register_metric",
     "ROUGE",
     "ROUGEDetailed",
+    "SourceDistribution",
     "SubstringEM",
+    "WeightedRecall",
 ]
