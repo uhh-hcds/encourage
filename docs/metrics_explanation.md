@@ -283,3 +283,32 @@ where \( r_i \) is the rank position of the first relevant response for query \(
 - `responses`: A `ResponseWrapper` object containing the responses to evaluate.
   
 No additional arguments are needed when calling this metric.
+
+---
+
+## 11. **Number Match**
+
+### Explanation
+
+This metric checks whether the numbers of the reference answer appear in the generated answer. Boolean answers (yes/no) and single numbers are compared directly; for free text, all numbers are extracted from both answers and matched.
+
+### Computation
+
+Let $G$ be the numbers in the reference answer and $P$ the numbers in the generated answer:
+
+$$
+\text{Recall} = \frac{|G \cap P|}{|G|}, \qquad
+\text{Precision} = \frac{|G \cap P|}{|P|}, \qquad
+F1 = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}
+$$
+
+Numbers match within the tolerance `epsilon`. The score is the mean recall (or F1) over all responses.
+
+### Arguments
+
+- `responses`: A `ResponseWrapper` object containing the responses to evaluate (`reference_answer` in `meta_data`).
+- `epsilon`: Tolerance for comparing numbers (default `1e-2`).
+- `as_percentage`: Scales the score to [0, 100] (default `False`).
+- `mode`: `"recall"` (default) or `"f1"`, which also penalizes additional numbers in the answer.
+- `normalize_units`: Converts numbers with units to the base unit, e.g. `400 mm` matches `40 cm` (default `False`).
+- `exclude_question_numbers`: Ignores numbers that already appear in the question (`question` in `meta_data`); responses whose reference numbers all appear in the question are skipped (default `False`).
