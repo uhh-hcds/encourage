@@ -52,6 +52,9 @@ class MyCustomMetric(Metric):
 | **Retrieval** | MeanReciprocalRank | No | Measures rank position of first relevant document | Search quality evaluation |
 | | RecallAtK | No | Percentage of relevant documents in top K results | Retrieval completeness assessment |
 | | HitRateAtK | No | Whether any relevant document is in top K results | Retrieval success measurement |
+| **Source Hierarchy** | HierarchyRespect | No | Mean source type weight of the top K documents | Prioritizing source types |
+| | SourceDistribution | No | Share of each source type in the top K documents | Monitoring the source mix |
+| | WeightedRecall | No | Recall@K weighted by the source type of the reference documents | Retrieval completeness with source priorities |
 | **Statistics** | GeneratedAnswerLength | No | Counts the average length of generated responses | Output length monitoring |
 | | ReferenceAnswerLength | No | Counts the average length of reference answers | Reference length monitoring |
 | | NumberMatch | No | Checks numerical accuracy in responses | Financial/quantitative accuracy |
