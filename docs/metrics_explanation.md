@@ -283,3 +283,75 @@ where \( r_i \) is the rank position of the first relevant response for query \(
 - `responses`: A `ResponseWrapper` object containing the responses to evaluate.
   
 No additional arguments are needed when calling this metric.
+
+---
+
+## 12. **Hierarchy Respect**
+
+### Explanation
+
+This metric measures whether the top-k retrieved documents come from high-priority sources. Each source type has a weight that reflects its priority.
+
+### Computation
+
+Let $t_1, \dots, t_m$ be the source types of the top-k documents ($m \le k$) and $w(t)$ their weights:
+
+$$
+\text{HierarchyRespect@k} = \frac{1}{m} \sum_{j=1}^{m} w(t_j)
+$$
+
+The score is the mean over all responses. Unknown source types get the weight 0.
+
+### Arguments
+
+- `responses`: A `ResponseWrapper` object containing the responses to evaluate (`source_types` of the retrieved documents in `meta_data`).
+- `weights`: Weight per source type, e.g. `{"primary": 1.0, "secondary": 0.5}`.
+- `k`: Number of top documents (default `3`).
+
+---
+
+## 13. **Source Distribution**
+
+### Explanation
+
+This metric counts the source types of the top-k retrieved documents over all responses.
+
+### Computation
+
+The score is the share of the target source type among all top-k documents:
+
+$$
+\text{SourceDistribution@k} = \frac{\#\,\text{top-k documents of the target type}}{\#\,\text{top-k documents}}
+$$
+
+The counts per source type and per rank (1, 2-3, 4-5, 6+) are reported in `misc`.
+
+### Arguments
+
+- `responses`: A `ResponseWrapper` object containing the responses to evaluate (`source_types` of the retrieved documents in `meta_data`).
+- `target_type`: Source type whose share is the score.
+- `k`: Number of top documents (default `5`).
+
+---
+
+## 14. **Weighted Recall**
+
+### Explanation
+
+This metric is a Recall@k in which each reference document counts with the weight of its source type. Missing a high-priority document lowers the score more than missing a low-priority one.
+
+### Computation
+
+Let $R$ be the reference documents, $D_k$ the top-k retrieved documents and $w(d)$ the weight of the source type of $d$:
+
+$$
+\text{WeightedRecall@k} = \frac{\sum_{d \in R \cap D_k} w(d)}{\sum_{d \in R} w(d)}
+$$
+
+The score is the mean over all responses. Unknown source types get the weight 0.
+
+### Arguments
+
+- `responses`: A `ResponseWrapper` object containing the responses to evaluate (`reference_document` and, in the same order, `reference_source_types` in `meta_data`).
+- `weights`: Weight per source type.
+- `k`: Number of top documents (default `5`).
