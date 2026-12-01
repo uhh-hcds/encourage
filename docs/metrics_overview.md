@@ -54,7 +54,7 @@ class MyCustomMetric(Metric):
 | | HitRateAtK | No | Whether any relevant document is in top K results | Retrieval success measurement |
 | **Statistics** | GeneratedAnswerLength | No | Counts the average length of generated responses | Output length monitoring |
 | | ReferenceAnswerLength | No | Counts the average length of reference answers | Reference length monitoring |
-| | NumberMatch | No | Checks numerical accuracy in responses | Financial/quantitative accuracy |
+| | NumberMatch | No | Matches numbers and booleans in exact and free-text answers (recall or F1, optional unit normalization) | Numerical fact accuracy (limits, dimensions, deadlines) |
 
 ## Using Metrics
 
